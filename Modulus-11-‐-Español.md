@@ -61,21 +61,7 @@ La suma es 122
 DIF = 11-**1** = 10 // Rule: if 11 => 1\
 **Code = 1**, 44261539 / 1
 
-Como es un rut chileno, entonces 10=>'k', 44261539 / k or 44261539-k
-
-
-Ejemplo 1: 987654321
-|Circular buffer | 4 | 3 | 2 | 7 | 6 | 5 | 4 | 3 | 2 |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Number | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
-| Multiplication | 4x9 | 3x8 | 2x7 | 7x6 | 6x5 | 5x4 | 4x3 | 3x2 | 2x1 |
-| Result | 36 | 24 | 14 | 42 | 30 | 20 | 12 | 6 | 2 |
-
-The sum is 122 and remainder is 11
-DIF = 11-1=10 // Rule: if 10 ⇒ 1
-Code = 1, 44261539 / 1
-
-Si es un rut chileno, entonces 11=>'k', 44261539 / k ó 44261539-k (con puntos, 44.261.539-k)
+Como es un rut chileno, entonces 10=>'k', 44261539 / k or 44261539-k (con puntos, 44.261.539-k)
 
 ## Diseño del módulo de cálculo
 

@@ -94,5 +94,6 @@ Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo
   Assert.That<string>(ver, Is.EqualTo("11"));
  }
 ```
+Los parámetros *charFor10Value* y *charFor11Value* son usados para definir la respuesta cuando retorna 10 u 11 y por omisión son 1 y 0, según la definición estándar (en el caso del rut chileno, cambiamos el valor de *charFor10Value* por 'k').
 
 

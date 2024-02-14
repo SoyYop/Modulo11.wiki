@@ -82,7 +82,8 @@ Si es un rut chileno, entonces 11=>'k', 44261539 / k ó 44261539-k (con puntos, 
 El diseño se compone de una clase que encapsula la lógica de cálculo, llamada Modulus11, y un registro de sólo lectura que encapsula la respuesta con su formato, llamada ModulusRecord. 
 
 ### Modulus11
-Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo del módulo bruto puede hacerse mediante el método  **GetModulus(long input)**. La siguiente prueba genérica muestra cómo usarlo:
+Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo del módulo bruto puede hacerse mediante el método  **GetModulus(long input)**.\
+La siguiente prueba genérica muestra cómo usarlo para calcular el módulo:
 
 ```csharp
  [Test]
@@ -94,6 +95,30 @@ Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo
   Assert.That<string>(ver, Is.EqualTo("11"));
  }
 ```
-Los parámetros *charFor10Value* y *charFor11Value* son usados para definir la respuesta cuando retorna 10 u 11 y por omisión son 1 y 0, según la definición estándar (en el caso del rut chileno, cambiamos el valor de *charFor10Value* por 'k').
+Los parámetros *charFor10Value* y *charFor11Value* son usados para definir la respuesta cuando retorna 10 u 11 y por omisión son 1 y 0, según la definición estándar (en el caso del rut chileno, cambiamos el valor de *charFor10Value* por 'k').\
 
+Esta otra prueba muestra cómo usarlo para retornar un registro con los datos por separado, lo que permite parar el valor completo ya calculado y aplicar formato para un despliegue sencillo (además de mostrar cómo hacer pruebas genéricas basadas en casos de uso en nunit):
+
+```csharp
+[TestCase("1.000.000.000", "6", Category = "Borde", TestName = "Condiciones de Borde - 1M")]
+[TestCase("1.000.000.001", "4", Category = "Borde", TestName = "Condiciones de Borde - 1M+1")]
+public void TestDecimalOrders(string input, string expectedResult)
+{
+    var m11 = new Modulo11.Modulus11("k");
+
+    var aNumberInt = long.Parse(input.Replace(".", ""));
+
+    ModulusRecord rec = m11.GetModulusRecord(aNumberInt);
+
+    Assert.That<string>(rec.Digit, Is.EqualTo(expectedResult));
+    Assert.That<string>(rec.ToString(), Is.EqualTo($"{aNumberInt}-{expectedResult}"));
+}
+```
+
+El registro ModulusRecord tiene la siguiene inicialización abreviada de c#12:
+
+```csharp
+public record ModulusRecord(long Number, string Digit, string Hyphen = "-", string NumberGroupSeparator = "")
+```
+Internamente hace un override de la función *ToString()* para mostrar una salida número-módulo con varias opciones y algunas optimizaciones para acelerar el despliegue en formato numérico, con o sin puntos.
 

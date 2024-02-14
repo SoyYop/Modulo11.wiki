@@ -115,7 +115,10 @@ public void TestDecimalOrders(string input, string expectedResult)
 }
 ```
 
-El registro ModulusRecord tiene la siguiene inicialización abreviada de c#12:
+### ModulusRecord
+
+El registro ModulusRecord almacena el número, su módulo y opciones de formato usadas para ToString(). Permite obtener una copia autocontenida, liviana y versátil usable directamente por las aplicaciones.\
+Tiene la siguiente inicialización abreviada de c#12:
 
 ```csharp
 public record ModulusRecord(long Number, string Digit, string Hyphen = "-", string NumberGroupSeparator = "")

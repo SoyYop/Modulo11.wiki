@@ -77,3 +77,24 @@ Code = 1, 44261539 / 1
 
 Si es un rut chileno, entonces 11=>'k', 44261539 / k ó 44261539-k (con puntos, 44.261.539-k)
 
+## Diseño del módulo de cálculo
+
+El diseño se compone de una clase que encapsula la lógica de cálculo, llamada Modulus11, y un registro de sólo lectura que encapsula la respuesta con su formato, llamada ModulusRecord. 
+
+### Modulus11
+Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo del módulo bruto puede hacerse mediante el método  **GetModulus(long input)**. La siguiente prueba genérica muestra cómo usarlo:
+
+```csharp
+
+ [Test]
+ public void TestBorderCondition_ModulusIs_11()
+ {
+  var m11 = new Modulo11.Modulus11(charFor10Value: "10", charFor11Value: "11");
+
+  var ver = m11.GetModulus(11111151);
+  Assert.That<string>(ver, Is.EqualTo("11"));
+         public string GetModulus(long input)
+ }
+```
+
+

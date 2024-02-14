@@ -85,7 +85,6 @@ El diseño se compone de una clase que encapsula la lógica de cálculo, llamada
 Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo del módulo bruto puede hacerse mediante el método  **GetModulus(long input)**. La siguiente prueba genérica muestra cómo usarlo:
 
 ```csharp
-
  [Test]
  public void TestBorderCondition_ModulusIs_11()
  {
@@ -93,7 +92,6 @@ Para prevenir problemas de concurrencia, esta clase no es abstracta. El cálculo
 
   var ver = m11.GetModulus(11111151);
   Assert.That<string>(ver, Is.EqualTo("11"));
-         public string GetModulus(long input)
  }
 ```
 
